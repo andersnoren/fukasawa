@@ -3,10 +3,17 @@ Contributors: Anlino
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=anders%40andersnoren%2ese&lc=US&item_name=Free%20WordPress%20Themes%20from%20Anders%20Noren&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted
 Requires at least: 4.6
 Requires PHP: 5.6
-Tested up to: 6.7
+Tested up to: 7.1
 Stable tag: trunk
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A minimal masonry style blog theme for photographers and collectors.
+
+
+== Description ==
+
+Fukasawa is a minimal masonry style blog theme for photographers and collectors. It features responsive & retina-ready design, Block Editor support, support for the image, gallery and video post formats, two custom widgets, an archive page template, a gallery slideshow, custom accent color support, custom logo support, editor styles, and much more. Demo: https://fukasawa.andersnoren.se
 
 
 == Installation ==
@@ -15,6 +22,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 2. Activate the theme
 
 All theme specific options are handled through the WordPress Customizer.
+
+
+== Copyright ==
+
+Fukasawa WordPress Theme, Copyright 2014-2026 Anders Norén
+Fukasawa is distributed under the terms of the GNU GPL.
 
 
 == Licenses ==
@@ -27,9 +40,9 @@ Genericon font icon set
 License: GNU GPL 2.0
 Source: http://genericons.com
 
-screenshot.png images
+screenshot.jpg images
 License: CC0 Public Domain 
-Source: http://www.unsplash.com
+Source: Unsplash (added before the 2017 change to the Unsplash license, when its photos were released under CC0)
 
 Flexslider jQuery Slider
 License: GNU GPL 2.0
@@ -38,8 +51,13 @@ Source: http://flexslider.woothemes.com
 
 == Frequently Asked Questions ==
 
+= Where can I get support? =
+Post your question in the Fukasawa support forum on WordPress.org: https://wordpress.org/support/theme/fukasawa/
 
-== Use the gallery post format 
+= Where can I request a feature or report a bug? =
+Open an issue in the Fukasawa GitHub repository: https://github.com/andersnoren/fukasawa
+
+= How do I use the gallery post format? =
 
 1. Go to Admin > Posts > Add New.
 2. Select the "Gallery" post format in the Post Attributes box.
@@ -48,7 +66,7 @@ Source: http://flexslider.woothemes.com
 5. The images you uploaded should now be displayed in the post gallery.
 
 
-== Use the video post format
+= How do I use the video post format? =
 
 1. Create a new post.
 2. Select "Video" in the Format window to the right.
@@ -64,6 +82,18 @@ The rest of the content...
 
 
 == Changelog ==
+
+Version 2.1.4 (2026-11-03)
+-------------------------
+- Tested with WordPress 7.1.
+- Fixed Jetpack Infinite Scroll adding the contents of the page <head> to the page when loading more posts.
+- Fixed the FlexSlider script registration, which passed the version number in place of the dependencies.
+- Fixed a JavaScript error when a gallery slider loads on a page without the post grid.
+- Replaced deprecated jQuery methods (.resize(), .bind(), .unbind(), .delegate(), .hover(), .blur() and .focus()) with .on() and .off().
+- Fixed the block editor styles not loading in the iframed editor.
+- Updated the demo URL.
+- Added the Requires at least header to style.css.
+- Added Description, Copyright and Upgrade Notice sections to the readme, fixed the FAQ formatting, and updated the image source notes.
 
 Version 2.1.3 (2025-02-23)
 -------------------------
@@ -325,3 +355,9 @@ Version 1.01 (2014-09-10)
 
 Version 1.0 (2014-08-04)
 ------------------------- 
+
+
+== Upgrade Notice ==
+
+= 2.1.4 =
+Tested with WordPress 7.1. Fixes Jetpack Infinite Scroll and the block editor styles in the iframed editor.

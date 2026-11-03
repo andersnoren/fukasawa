@@ -1,6 +1,7 @@
 jQuery( document ).ready( function( $ ) {
 	
 	// Masonry
+	var $grid = null;
 	$wrapper = $( '.posts' );
 	if ( $wrapper.length ) {
 		$grid = $wrapper.imagesLoaded( function() {
@@ -21,7 +22,7 @@ jQuery( document ).ready( function( $ ) {
 	
 	
 	// Hide mobile-menu > 1000
-	$( window ).resize( function() {
+	$( window ).on( 'resize', function() {
 		if ( $( window ).width() > 1000 ) {
 			$( ".nav-toggle" ).removeClass( "active" );
 			$( ".mobile-navigation" ).hide();
@@ -36,7 +37,9 @@ jQuery( document ).ready( function( $ ) {
 			controlNav: false,
 			smoothHeight: false,
 			start: function() {
-				$grid.masonry();
+				if ( $grid ) {
+					$grid.masonry();
+				}
 			},
 		} );
 	}
@@ -66,7 +69,7 @@ jQuery( document ).ready( function( $ ) {
 
 	resizeVideo( vidSelector );
 
-	$( window ).resize( function() {
+	$( window ).on( 'resize', function() {
 		resizeVideo(vidSelector);
 	} );
     

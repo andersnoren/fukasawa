@@ -20,9 +20,9 @@ Do you want to support the continued development of Fukasawa? You can send me a 
 
 ## Requirements
 - WordPress 4.6+
-- PHP 5.4+
+- PHP 5.6+
 - License: [GPLv2](https://www.gnu.org/licenses/gpl-2.0.html) or later
 
 ## Resources
 - [About Fukasawa](https://andersnoren.se/teman/fukasawa-wordpress-theme/)
-- [Fukasawa demo site](https://andersnoren.se/themes/fukasawa/)
+- [Fukasawa demo site](https://fukasawa.andersnoren.se)

@@ -30,6 +30,7 @@ if ( ! function_exists( 'fukasawa_setup' ) ) :
 			'type' 		=> 'click',
 			'container'	=> 'posts',
 			'footer' 	=> false,
+			'render' 	=> 'fukasawa_infinite_scroll_render',
 		) );
 
 		// Custom logo
@@ -75,13 +76,50 @@ endif;
 
 
 /* ---------------------------------------------------------------------------------------------
+   JETPACK INFINITE SCROLL
+   --------------------------------------------------------------------------------------------- */
+
+if ( ! function_exists( 'fukasawa_infinite_scroll_render' ) ) :
+	function fukasawa_infinite_scroll_render() {
+
+		while ( have_posts() ) {
+			the_post();
+			$template_part_name = get_post_type() == 'post' ? get_post_format() : get_post_type();
+			get_template_part( 'content', $template_part_name );
+		}
+
+		// Jetpack calls wp_head() right after the render callback, inside the same output buffer, which adds
+		// the contents of <head> to the loaded posts. Buffer and discard that output. The wp_head actions still
+		// run, so Jetpack can still pick up any scripts and styles enqueued by the new posts.
+		add_action( 'wp_head', 'fukasawa_infinite_scroll_head_buffer_start', -99999 );
+		add_action( 'wp_head', 'fukasawa_infinite_scroll_head_buffer_end', PHP_INT_MAX );
+
+	}
+endif;
+
+if ( ! function_exists( 'fukasawa_infinite_scroll_head_buffer_start' ) ) :
+	function fukasawa_infinite_scroll_head_buffer_start() {
+		ob_start();
+	}
+endif;
+
+if ( ! function_exists( 'fukasawa_infinite_scroll_head_buffer_end' ) ) :
+	function fukasawa_infinite_scroll_head_buffer_end() {
+		ob_end_clean();
+		remove_action( 'wp_head', 'fukasawa_infinite_scroll_head_buffer_start', -99999 );
+		remove_action( 'wp_head', 'fukasawa_infinite_scroll_head_buffer_end', PHP_INT_MAX );
+	}
+endif;
+
+
+/* ---------------------------------------------------------------------------------------------
    ENQUEUE SCRIPTS
    --------------------------------------------------------------------------------------------- */
 
 if ( ! function_exists( 'fukasawa_load_javascript_files' ) ) :
 	function fukasawa_load_javascript_files() {
 
-		wp_register_script( 'fukasawa_flexslider', get_template_directory_uri() . '/assets/js/flexslider.js', '2.7.0', true );
+		wp_register_script( 'fukasawa_flexslider', get_template_directory_uri() . '/assets/js/flexslider.js', array( 'jquery' ), fukasawa_get_version(), true );
 
 		wp_enqueue_script( 'fukasawa_global', get_template_directory_uri() . '/assets/js/global.js', array( 'jquery', 'masonry', 'imagesloaded', 'fukasawa_flexslider' ), fukasawa_get_version(), true );
 
@@ -548,6 +586,11 @@ endif;
 if ( ! function_exists( 'fukasawa_block_editor_styles' ) ) :
 	function fukasawa_block_editor_styles() {
 
+		// Only load in the editor. Hooked to enqueue_block_assets so the styles reach the iframed editor canvas.
+		if ( ! is_admin() ) {
+			return;
+		}
+
 		$dependencies = array();
 
 		wp_register_style( 'fukasawa-block-editor-styles-font', get_theme_file_uri( '/assets/css/fonts.css' ) );
@@ -560,5 +603,5 @@ if ( ! function_exists( 'fukasawa_block_editor_styles' ) ) :
 		wp_enqueue_style( 'fukasawa-block-editor-styles', get_theme_file_uri( '/assets/css/fukasawa-block-editor-styles.css' ), $dependencies, fukasawa_get_version(), 'all' );
 
 	}
-	add_action( 'enqueue_block_editor_assets', 'fukasawa_block_editor_styles', 1 );
+	add_action( 'enqueue_block_assets', 'fukasawa_block_editor_styles', 1 );
 endif;
