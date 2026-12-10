@@ -1,5 +1,14 @@
 # Fukasawa
 
+[![WordPress.org version](https://img.shields.io/wordpress/theme/v/fukasawa?label=WordPress.org)](https://wordpress.org/themes/fukasawa/)
+[![Active installs](https://img.shields.io/wordpress/theme/installs/fukasawa)](https://wordpress.org/themes/fukasawa/)
+[![Rating](https://img.shields.io/wordpress/theme/rating/fukasawa)](https://wordpress.org/support/theme/fukasawa/reviews/)
+[![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![WordPress 4.6+](https://img.shields.io/badge/WordPress-4.6%2B-3858e9?logo=wordpress&logoColor=white)](https://wordpress.org/download/)
+[![PHP 5.6+](https://img.shields.io/badge/PHP-5.6%2B-777bb4?logo=php&logoColor=white)](https://www.php.net/)
+[![Demo](https://img.shields.io/badge/demo-fukasawa.andersnoren.se-1f1f1f)](https://fukasawa.andersnoren.se)
+[![Try it in Playground](https://img.shields.io/badge/try%20it%20in-Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?theme=fukasawa)
+
 Fukasawa is a minimal masonry style blog theme for photographers and collectors. It features responsive & retina-ready design, Block Editor support, support for the image, gallery and video post formats, four custom widgets, an archive page template, a gallery slideshow, custom accent color support, custom logo support, editor styles, and much more.
 
 ![Fukasawa](https://github.com/andersnoren/fukasawa/blob/master/screenshot.jpg)
@@ -7,7 +16,7 @@ Fukasawa is a minimal masonry style blog theme for photographers and collectors.
 You can download the latest stable release of Fukasawa [from WordPress.org](https://wordpress.org/themes/fukasawa/).
 
 ## Installing Fukasawa
-1. Download the latest stable version of Fukasawa through the link above, unzip it and upload the theme folder to `wp-content/themes/` in your WordPress installation. You can also install it through Themes → Add New in your WordPress installation.
+1. In your WordPress installation, go to Appearance → Themes → Add Theme and search for “Fukasawa”. You can also download it from [WordPress.org](https://wordpress.org/themes/fukasawa/), unzip it and upload the theme folder to `wp-content/themes/`.
 2. Activate the theme.
 
 ## Contributing
